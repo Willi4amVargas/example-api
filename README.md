@@ -1,5 +1,8 @@
 # api-for-react
 
+This app is for testing with data in ReactJS
+have a SQLite database and do it with Bun HTTP Server
+
 To install dependencies:
 
 ```bash
