@@ -1,6 +1,15 @@
 import { API_HOST, API_PORT } from "@/env";
 import * as handler from "@/handlers";
 
+// esto es para resolver el tema de CORS
+export const corsOrigin = {
+  headers: {
+    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE",
+    "Access-Control-Allow-Headers": "Content-Type, Authorization",
+  }
+}
+
 const server = Bun.serve({
   port: Number(API_PORT) || 3000,
   hostname: API_HOST || "localhost",
@@ -17,7 +26,7 @@ const server = Bun.serve({
     },
   },
   fetch(req) {
-    return new Response("Not Found", { status: 404 });
+    return new Response("Not Found", { status: 404, ...corsOrigin.headers });
   },
 });
 
