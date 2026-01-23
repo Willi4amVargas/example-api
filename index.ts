@@ -5,7 +5,7 @@ import * as handler from "@/handlers";
 export const corsOrigin = {
   headers: {
     "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE",
+    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, Authorization",
   }
 }
@@ -26,6 +26,12 @@ const server = Bun.serve({
     },
   },
   fetch(req) {
+    if (req.method === "OPTIONS") {
+      return new Response(null, {
+        status: 204,
+        headers: corsOrigin.headers,
+      });
+    }
     return new Response("Not Found", { status: 404, ...corsOrigin.headers });
   },
 });
