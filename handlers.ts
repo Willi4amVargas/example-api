@@ -8,7 +8,10 @@ export async function getProducts(req: Bun.BunRequest): Promise<Response> {
     const products = db.query("SELECT * FROM products;").all();
     return Response.json(products, { ...corsOrigin });
   } catch (error) {
-    return new Response("Error obteniendo los productos", { status: 500, ...corsOrigin });
+    return new Response("Error obteniendo los productos", {
+      status: 500,
+      ...corsOrigin,
+    });
   }
 }
 
@@ -20,12 +23,18 @@ export async function getProduct(req: Bun.BunRequest<"/api/products/:id">) {
       .query("SELECT * FROM products WHERE id = $id;")
       .get({ id });
     if (product) {
-      return Response.json(product, { status: 200 });
+      return Response.json(product, { status: 200, ...corsOrigin });
     }
-    return new Response("El Producto no existe", { status: 404, ...corsOrigin });
+    return new Response("El Producto no existe", {
+      status: 404,
+      ...corsOrigin,
+    });
   } catch (error) {
     console.error("Error obteniendo el producto:", error);
-    return new Response("Error buscando el producto", { status: 500, ...corsOrigin });
+    return new Response("Error buscando el producto", {
+      status: 500,
+      ...corsOrigin,
+    });
   }
 }
 
@@ -36,7 +45,10 @@ export async function createProduct(req: Bun.BunRequest): Promise<Response> {
     const parseBody = ProductSchema.safeParse(body);
 
     if (!parseBody.success) {
-      return Response.json(parseBody.error.issues, { status: 400, ...corsOrigin });
+      return Response.json(parseBody.error.issues, {
+        status: 400,
+        ...corsOrigin,
+      });
     }
 
     const { code, description, price, coin } = parseBody.data;
@@ -71,7 +83,10 @@ export async function updateProduct(
 
     const parseBody = PartialProductSchema.safeParse(body);
     if (!parseBody.success) {
-      return Response.json(parseBody.error.issues, { status: 400, ...corsOrigin });
+      return Response.json(parseBody.error.issues, {
+        status: 400,
+        ...corsOrigin,
+      });
     }
 
     const existingProduct = db
@@ -90,7 +105,10 @@ export async function updateProduct(
       ...parseBody.data,
     });
 
-    return Response.json({ id, ...parseBody.data }, { status: 200, ...corsOrigin });
+    return Response.json(
+      { id, ...parseBody.data },
+      { status: 200, ...corsOrigin },
+    );
   } catch (error) {
     return new Response("Bad Request", { status: 400, ...corsOrigin });
   }
@@ -117,6 +135,9 @@ export async function deleteProduct(
       { status: 200, ...corsOrigin },
     );
   } catch (error) {
-    return new Response("Error deleting product", { status: 500, ...corsOrigin });
+    return new Response("Error deleting product", {
+      status: 500,
+      ...corsOrigin,
+    });
   }
 }
